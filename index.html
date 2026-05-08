@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Quiz</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ========================= -->
+<!-- LOGIN PAGE -->
+<!-- ========================= -->
+
+<div class="login-page" id="loginPage">
+
+    <div class="login-box">
+
+        <h1>SMART QUIZ</h1>
+
+        <p>Quiz Online Modern</p>
+
+        <input type="email" id="email" placeholder="Masukkan Email">
+
+        <input type="password" id="password" placeholder="Masukkan Password">
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- DASHBOARD -->
+<!-- ========================= -->
+
+<div class="container" id="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Smart Quiz</h2>
+
+        <ul>
+
+            <li onclick="showPage('home')">
+                Dashboard
+            </li>
+
+            <li onclick="showPage('users')">
+                Kelola User
+            </li>
+
+            <li onclick="showPage('kategori')">
+                Kelola Kategori
+            </li>
+
+            <li onclick="showPage('quiz')">
+                Kelola Quiz
+            </li>
+
+            <li onclick="showPage('hasil')">
+                Hasil Quiz
+            </li>
+
+            <li onclick="logout()">
+                Logout
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <!-- ========================= -->
+        <!-- DASHBOARD -->
+        <!-- ========================= -->
+
+        <section id="home" class="page active">
+
+            <h1>Dashboard Admin</h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total User</h3>
+                    <p id="totalUser">2</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Quiz</h3>
+                    <p id="totalQuiz">1</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Kategori</h3>
+                    <p id="totalKategori">2</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Nilai</h3>
+                    <p>300</p>
+                </div>
+
+            </div>
+
+            <div class="welcome">
+
+                <h2>Selamat Datang di Smart Quiz</h2>
+
+                <p>
+                    Sistem quiz online modern untuk membantu
+                    proses pembelajaran siswa.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- USER -->
+        <!-- ========================= -->
+
+        <section id="users" class="page">
+
+            <h1>Kelola User</h1>
+
+            <button class="btn" id="tambahUser">
+                + Tambah User
+            </button>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="userTable">
+
+                    <tr>
+                        <td>1</td>
+                        <td>Calista</td>
+                        <td>calista@gmail.com</td>
+                        <td>Admin</td>
+                        <td>Aktif</td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="hapus">Hapus</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>Roro</td>
+                        <td>roro@gmail.com</td>
+                        <td>Siswa</td>
+                        <td>Aktif</td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="hapus">Hapus</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- KATEGORI -->
+        <!-- ========================= -->
+
+        <section id="kategori" class="page">
+
+            <h1>Kelola Kategori</h1>
+
+            <div class="form-box">
+
+                <input type="text" id="namaKategori"
+                    placeholder="Nama Kategori">
+
+                <input type="number" id="jumlahSoal"
+                    placeholder="Jumlah Soal">
+
+                <button class="btn" id="tambahKategori">
+                    Simpan
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Kategori</th>
+                        <th>Jumlah Soal</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="kategoriTable">
+
+                    <tr>
+                        <td>1</td>
+                        <td>HTML</td>
+                        <td>20</td>
+                        <td>Aktif</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>CSS</td>
+                        <td>15</td>
+                        <td>Aktif</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- QUIZ -->
+        <!-- ========================= -->
+
+        <section id="quiz" class="page">
+
+            <h1>Kelola Quiz</h1>
+
+            <div class="form-box">
+
+                <input type="text" id="pertanyaan"
+                    placeholder="Masukkan Pertanyaan">
+
+                <input type="text" id="a"
+                    placeholder="Pilihan A">
+
+                <input type="text" id="b"
+                    placeholder="Pilihan B">
+
+                <input type="text" id="c"
+                    placeholder="Pilihan C">
+
+                <input type="text" id="d"
+                    placeholder="Pilihan D">
+
+                <input type="text" id="jawaban"
+                    placeholder="Jawaban Benar">
+
+                <button class="btn" id="tambahQuiz">
+                    Tambah Soal
+                </button>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>No</th>
+                        <th>Pertanyaan</th>
+                        <th>Jawaban</th>
+                        <th>Aksi</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="quizTable">
+
+                    <tr>
+                        <td>1</td>
+                        <td>Apa itu HTML?</td>
+                        <td>HyperText Markup Language</td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="hapus">Hapus</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- ========================= -->
+        <!-- HASIL QUIZ -->
+        <!-- ========================= -->
+
+        <section id="hasil" class="page">
+
+            <h1>Hasil Quiz</h1>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Kategori</th>
+                        <th>Nilai</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>1</td>
+                        <td>Calista</td>
+                        <td>HTML</td>
+                        <td>95</td>
+                        <td>Lulus</td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>Roro</td>
+                        <td>CSS</td>
+                        <td>80</td>
+                        <td>Lulus</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
